@@ -131,7 +131,6 @@ export default function BeliefsPage() {
               />
             </div>
             <div className="beliefs-creed-content">
-              <span className="section-eyebrow">What We Confess</span>
               <h2 className="section-title-left">The Apostles&apos; Creed</h2>
               <p className="beliefs-creed-intro">
                 For nearly 2,000 years, Christians have confessed these foundational truths
@@ -165,7 +164,6 @@ export default function BeliefsPage() {
         <div className="container">
           <div className="beliefs-heritage-layout">
             <div className="beliefs-heritage-content">
-              <span className="section-eyebrow">Our Roots</span>
               <h2 className="section-title-left">Lutheran Heritage</h2>
               <p className="heritage-lead">
                 <strong>Lutheran.</strong> That&apos;s us. Specifically, we&apos;re part of the
@@ -222,7 +220,6 @@ export default function BeliefsPage() {
         <div className="container">
           <div className="beliefs-contemporary-layout">
             <div className="beliefs-contemporary-content">
-              <span className="section-eyebrow">How We Worship</span>
               <h2 className="section-title-left">Ancient Truth, Contemporary Expression</h2>
               <p className="contemporary-lead">
                 <strong>Same gospel. Different style.</strong> We hold to the historic Christian

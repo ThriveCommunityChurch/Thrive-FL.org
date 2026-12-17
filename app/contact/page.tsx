@@ -85,7 +85,6 @@ export default function ContactPage({
         <div className="container">
           <div className="contact-form-wrapper" id="contact-form">
             <div className="contact-form-info">
-              <span className="section-eyebrow">Send a Message</span>
               <h2>Get in Touch Directly</h2>
               <p>
                 Fill out the form and we&apos;ll get back to you as soon as possible. We typically
@@ -115,7 +114,6 @@ export default function ContactPage({
       <section className="section contact-details-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Get in Touch</span>
             <h2 className="section-title">Other Ways to Reach Us</h2>
             <p className="section-subtitle">
               Prefer a more direct approach? Here&apos;s how to find us.

@@ -166,7 +166,6 @@ export default function DevelopersPage() {
       <section className="section developers-projects-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">What Powers Thrive</span>
             <h2 className="section-title">Our Projects</h2>
             <p className="section-subtitle">
               Here&apos;s a peek at what we&apos;re cooking up &amp; what powers Thrive today.

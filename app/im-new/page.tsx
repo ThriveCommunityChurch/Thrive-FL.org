@@ -93,7 +93,6 @@ export default function ImNewPage() {
       <section className="section im-new-expect-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Sunday Mornings</span>
             <h2 className="section-title">What to Expect</h2>
             <p className="section-subtitle">
               Here&apos;s what a typical Sunday looks like at Thrive

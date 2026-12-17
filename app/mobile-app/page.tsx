@@ -185,7 +185,6 @@ export default function AppPage() {
         <div className="container">
           <div className="app-download-content">
             <div className="app-download-info">
-              <span className="section-eyebrow">Download Now</span>
               <h2>Take us with you anywhere</h2>
               <p>
                 Whether you&apos;re catching up on a sermon during your commute, taking notes during
@@ -239,7 +238,6 @@ export default function AppPage() {
       <section className="section app-features-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Features</span>
             <h2 className="section-title">Everything you need</h2>
             <p className="section-subtitle">
               Designed to help you grow in faith and stay connected with your church family.

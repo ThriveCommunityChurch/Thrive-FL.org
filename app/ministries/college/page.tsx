@@ -78,7 +78,6 @@ export default function CollegeMinistryPage() {
       <section className="section college-schedule-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Join Us</span>
             <h2 className="section-title">Weekly Gathering</h2>
             <p className="section-subtitle">Join us every Wednesday at Thrive Church</p>
           </div>
@@ -114,7 +113,6 @@ export default function CollegeMinistryPage() {
         <div className="container">
           <div className="welcome-content">
             <div className="welcome-text">
-              <span className="section-eyebrow">Why ThriveFGCU</span>
               <h2 className="section-title-left">More Than a Meetup</h2>
               <p>
                 ThriveFGCU isn&apos;t about checking a box or adding another event to your calendar.
@@ -169,7 +167,6 @@ export default function CollegeMinistryPage() {
               />
             </div>
             <div className="welcome-text">
-              <span className="section-eyebrow">Listen &amp; Learn</span>
               <h2 className="section-title-left">Theocology Podcast</h2>
               <p>
                 Why does theology matter during your college years? Actually, always. Join Dr. John
@@ -193,7 +190,6 @@ export default function CollegeMinistryPage() {
       <section className="section college-faq-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Questions</span>
             <h2 className="section-title">Common Questions</h2>
           </div>
 

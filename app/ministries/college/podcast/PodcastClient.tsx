@@ -162,7 +162,6 @@ export default function PodcastClient({ episodes }: PodcastClientProps) {
       <section className="section theocology-latest-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Latest Episodes</span>
             <h2 className="section-title">Listen Now</h2>
             <p className="section-subtitle">Catch up on our most recent conversations</p>
           </div>
@@ -257,7 +256,6 @@ export default function PodcastClient({ episodes }: PodcastClientProps) {
         <div className="container">
           <div className="welcome-content">
             <div className="welcome-text">
-              <span className="section-eyebrow">Your Hosts</span>
               <h2 className="section-title-left">The Theocology Team</h2>
               <p>
                 <strong>Kellen Hicks</strong> is the current host of Theocology and a pastoral

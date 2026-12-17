@@ -61,7 +61,6 @@ export default function ValuesPage() {
         <div className="container">
           <div className="values-intro-layout">
             <div className="values-intro-content">
-              <span className="section-eyebrow">Our Foundation</span>
               <h2 className="section-title-left">Six Core Values</h2>
               <p className="values-intro-lead">
                 Values aren&apos;t just nice ideas—they&apos;re the{" "}
