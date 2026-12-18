@@ -133,7 +133,6 @@ export default function GetInvolvedPage() {
       <section className="section involved-areas-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Ways to Serve</span>
             <h2 className="section-title">Find Your Fit</h2>
             <p className="section-subtitle">
               Not sure where you belong? That&apos;s okay—we&apos;ll help you figure it out.
@@ -179,7 +178,6 @@ export default function GetInvolvedPage() {
               />
             </div>
             <div className="involved-why-text">
-              <span className="section-eyebrow">Why Serve?</span>
               <h2>More Than Helping Out</h2>
               <p>
                 When you serve at Thrive, you&apos;re not just checking a box or filling a need.
@@ -245,7 +243,6 @@ export default function GetInvolvedPage() {
         <div className="container container-narrow">
           <div className="involved-give-content">
             <div className="involved-give-text">
-              <span className="section-eyebrow">Another Way to Give</span>
               <h2>Support the Mission</h2>
               <p>
                 Not everyone can give their time—and that&apos;s okay. Your generosity helps us

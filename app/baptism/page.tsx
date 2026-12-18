@@ -125,7 +125,6 @@ export default function BaptismPage() {
       <section className="section groups-how-section">
         <div className="container container-narrow">
           <div className="section-header-centered">
-            <span className="section-eyebrow">How It Works</span>
             <h2 className="section-title">Simple Steps Toward Baptism</h2>
           </div>
 
@@ -231,7 +230,6 @@ export default function BaptismPage() {
       <section className="section quicklinks-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Still Exploring?</span>
             <h2 className="section-title">Not Sure You&apos;re Ready for Baptism?</h2>
           </div>
           <div className="quicklinks-grid">

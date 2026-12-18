@@ -135,7 +135,6 @@ export default function CarePage() {
       <section className="section groups-how-section">
         <div className="container container-narrow">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Prayer Requests</span>
             <h2 className="section-title">Need Prayer?</h2>
           </div>
           <div className="groups-steps">
@@ -227,7 +226,6 @@ export default function CarePage() {
       <section className="section quicklinks-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">Next Steps</span>
             <h2 className="section-title">Sometimes Your Next Step Is...</h2>
           </div>
           <div className="quicklinks-grid">

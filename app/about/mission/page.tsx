@@ -105,7 +105,6 @@ export default function MissionPage() {
       <section className="section mission-pillars-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">How We Live It Out</span>
             <h2 className="section-title">Three Mission Pillars</h2>
             <p className="section-subtitle">
               Our mission comes to life through these three focus areas
@@ -175,7 +174,6 @@ export default function MissionPage() {
               />
             </div>
             <div className="mission-purpose-content">
-              <span className="section-eyebrow">Finding Your Purpose</span>
               <h2 className="section-title-left">You Were Made for More</h2>
               <p>
                 We believe that every person is created by God with a unique purpose. Our job

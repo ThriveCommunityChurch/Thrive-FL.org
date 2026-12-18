@@ -76,7 +76,6 @@ export default function KidsMinistryPage() {
       <section className="section kids-expect-section">
         <div className="container">
           <div className="section-header-centered">
-            <span className="section-eyebrow">What to Expect</span>
             <h2 className="section-title">Sundays at Thrive</h2>
           </div>
 
@@ -157,7 +156,6 @@ export default function KidsMinistryPage() {
       <section className="section kids-ages-section">
         <div className="container container-narrow">
           <div className="section-header-centered">
-            <span className="section-eyebrow">How It Works</span>
             <h2 className="section-title">Keep It Simple</h2>
           </div>
 

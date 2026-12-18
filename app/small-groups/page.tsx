@@ -151,7 +151,6 @@ export default function SmallGroupsPage() {
       <section className="section groups-how-section">
         <div className="container container-narrow">
           <div className="section-header-centered">
-            <span className="section-eyebrow">How It Works</span>
             <h2 className="section-title">Getting Connected Is Easy</h2>
           </div>
 
@@ -205,7 +204,6 @@ export default function SmallGroupsPage() {
               />
             </div>
             <div className="groups-hangout-text">
-              <span className="section-eyebrow">Weekly Gathering</span>
               <h2>Hangouts at the Pastor&apos;s House</h2>
               <p>
                 Looking for an easy way to get connected? <strong>Every Sunday at 5 PM</strong>, we
