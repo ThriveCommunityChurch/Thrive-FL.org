@@ -151,7 +151,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .section > .container > *:not([class*="skeleton"]) {
+    .section > .container > *:not([class*="skeleton"]):not(.event-modal-overlay) {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 120px;
@@ -9413,4 +9413,186 @@ a:hover {
 }
 .story-media--audio audio {
   width: 100%;
+}
+
+/* Video watch page */
+.video-watch-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+}
+
+.video-watch-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-gray-300);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.video-watch-breadcrumb-link:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.video-watch-breadcrumb-link svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-primary-light);
+}
+
+.video-watch-breadcrumb-divider {
+  color: var(--color-gray-600);
+}
+.video-watch-breadcrumb-text-short {
+  display: none;
+}
+
+.video-watch-breadcrumb-text-full {
+  display: inline;
+}
+
+.video-watch-section {
+  background: var(--color-gray-900);
+  min-height: 100vh;
+  padding: var(--spacing-xl) 0 var(--spacing-3xl);
+  padding-top: calc(var(--header-height) + var(--spacing-xl));
+}
+
+.video-watch-section .container {
+  max-width: 1200px;
+}
+
+.video-watch-player {
+  width: 100%;
+  margin-bottom: var(--spacing-xl);
+}
+
+.video-watch-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  background: var(--color-gray-800);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-2xl);
+}
+
+.video-watch-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-watch-info {
+  color: var(--color-white);
+}
+
+.video-watch-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: var(--spacing-md);
+  line-height: var(--line-height-tight);
+}
+
+.video-watch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.video-watch-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-base);
+}
+
+.video-watch-meta-item svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-primary-light);
+  flex-shrink: 0;
+  margin-top: -0.125rem;
+}
+.video-watch-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-gray-300);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.video-watch-download-btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.video-watch-download-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.video-watch-download-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (max-width: 768px) {
+  .video-watch-breadcrumb {
+    justify-content: center;
+  }
+  .video-watch-breadcrumb-text-full {
+    display: none;
+  }
+
+  .video-watch-breadcrumb-text-short {
+    display: inline;
+  }
+
+  .video-watch-section {
+    padding: var(--spacing-md) 0 var(--spacing-2xl);
+    padding-top: calc(var(--header-height) + var(--spacing-md));
+  }
+
+  .video-watch-container {
+    border-radius: 0;
+  }
+
+  .video-watch-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .video-watch-meta {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .video-watch-download-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
