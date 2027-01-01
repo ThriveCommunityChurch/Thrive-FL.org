@@ -1,13 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import {
+  SiApplepodcasts,
+  SiIheartradio,
+  SiPandora,
+  SiPlayerfm,
+  SiSpotify,
+  type IconType,
+} from "@icons-pack/react-simple-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDeezer } from "@fortawesome/free-brands-svg-icons";
 
 interface PodcastPlatform {
   name: string;
   url: string;
-  iconName?: string;
+  Icon?: IconType;
   imageUrl?: string;
   type: "simple-icon" | "fontawesome" | "image";
   color: string;
@@ -18,14 +25,14 @@ const PODCAST_PLATFORMS: PodcastPlatform[] = [
   {
     name: "Apple Podcasts",
     url: "https://podcasts.apple.com/us/podcast/thrive-community-church/id1483883780",
-    iconName: "SiApplepodcasts",
+    Icon: SiApplepodcasts,
     type: "simple-icon",
     color: "#A855F7",
   },
   {
     name: "Spotify",
     url: "https://open.spotify.com/show/1V7A8wNhRFqn67yxCXKX9e",
-    iconName: "SiSpotify",
+    Icon: SiSpotify,
     type: "simple-icon",
     color: "#1DB954",
   },
@@ -39,14 +46,14 @@ const PODCAST_PLATFORMS: PodcastPlatform[] = [
   {
     name: "iHeartRadio",
     url: "https://iheart.com/podcast/314021185/",
-    iconName: "SiIheartradio",
+    Icon: SiIheartradio,
     type: "simple-icon",
     color: "#C6002B",
   },
   {
     name: "Pandora",
     url: "https://www.pandora.com/podcast/thrive-community-church/PC:1001112226",
-    iconName: "SiPandora",
+    Icon: SiPandora,
     type: "simple-icon",
     color: "#3668FF",
   },
@@ -59,30 +66,11 @@ const PODCAST_PLATFORMS: PodcastPlatform[] = [
   {
     name: "Player FM",
     url: "https://player.fm/series/thrive-community-church-3707697",
-    iconName: "SiPlayerfm",
+    Icon: SiPlayerfm,
     type: "simple-icon",
     color: "#E91E63",
   },
 ];
-
-// Component to render simple-icons only on client side
-function SimpleIcon({ iconName, size }: { iconName: string; size: number }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [IconComponent, setIconComponent] = useState<any>(null);
-
-  useEffect(() => {
-    import("@icons-pack/react-simple-icons").then((mod) => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      setIconComponent(() => (mod as any)[iconName]);
-    });
-  }, [iconName]);
-
-  if (!IconComponent) {
-    return <div style={{ width: size, height: size }} />;
-  }
-
-  return <IconComponent size={size} />;
-}
 
 export default function PodcastPage() {
   return (
@@ -116,8 +104,8 @@ export default function PodcastPage() {
                 style={{ "--platform-color": platform.color } as React.CSSProperties}
               >
                 <div className="podcast-platform-icon">
-                  {platform.type === "simple-icon" && platform.iconName ? (
-                    <SimpleIcon iconName={platform.iconName} size={48} />
+                  {platform.type === "simple-icon" && platform.Icon ? (
+                    <platform.Icon size={48} />
                   ) : platform.type === "fontawesome" ? (
                     <FontAwesomeIcon icon={faDeezer} />
                   ) : platform.type === "image" && platform.imageUrl ? (
