@@ -177,17 +177,13 @@ export function getYouTubeVideoId(url: string | null): string | null {
  */
 export async function getMessageTranscript(messageId: string): Promise<TranscriptResponse | null> {
   const endpoint = `/api/Sermons/series/message/${messageId}/transcript`;
-  try {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      next: { revalidate: 300 },
-    });
-    if (response.status === 404) {
-      return null;
-    }
-    return handleResponse<TranscriptResponse>(response, endpoint);
-  } catch {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    next: { revalidate: 300 },
+  });
+  if (response.status === 404) {
     return null;
   }
+  return handleResponse<TranscriptResponse>(response, endpoint);
 }
 
 /**

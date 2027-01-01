@@ -39,56 +39,51 @@ interface RssItem {
   "itunes:episode"?: string[];
 }
 
-// Fetch and parse RSS feed
+// Fetch and parse RSS feed. Throws when the feed is down, so no page is cached without its episodes
 export async function fetchTheocologyEpisodes(): Promise<TheocologyEpisode[]> {
-  try {
-    const response = await fetch(RSS_FEED_URL, {
-      next: { revalidate: 3600 }, // Revalidate every hour
-    });
+  const response = await fetch(RSS_FEED_URL, {
+    next: { revalidate: 3600 }, // Revalidate every hour
+  });
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch RSS feed: ${response.status}`);
-    }
-
-    const xmlText = await response.text();
-
-    // Parse XML using DOMParser (server-side compatible)
-    const { parseStringPromise } = await import("xml2js");
-    const result = await parseStringPromise(xmlText);
-
-    const items: RssItem[] = result.rss.channel[0].item || [];
-
-    const episodes: TheocologyEpisode[] = items.map((item: RssItem) => {
-      const guidRaw = item.guid?.[0];
-      const guid = (typeof guidRaw === "string" ? guidRaw : guidRaw?._) || "";
-      const title = item.title?.[0] || "";
-      const description = item["content:encoded"]?.[0] || item.description?.[0] || "";
-      const pubDate = item.pubDate?.[0] || "";
-      const duration = parseInt(item["itunes:duration"]?.[0] || "0");
-      const audioUrl = item.enclosure?.[0]?.$?.url || "";
-      const imageUrl = item["itunes:image"]?.[0]?.$?.href || THEOCOLOGY_LOGO;
-      const season = parseInt(item["itunes:season"]?.[0] || "0") || undefined;
-      const episode = parseInt(item["itunes:episode"]?.[0] || "0") || undefined;
-
-      return {
-        id: guid,
-        title,
-        slug: createSlug(title),
-        description,
-        pubDate,
-        duration,
-        audioUrl,
-        imageUrl,
-        season,
-        episode,
-      };
-    });
-
-    return episodes;
-  } catch (error) {
-    console.error("Error fetching Theocology episodes:", error);
-    return [];
+  if (!response.ok) {
+    throw new Error(`Failed to fetch RSS feed: ${response.status}`);
   }
+
+  const xmlText = await response.text();
+
+  // Parse XML using DOMParser (server-side compatible)
+  const { parseStringPromise } = await import("xml2js");
+  const result = await parseStringPromise(xmlText);
+
+  const items: RssItem[] = result.rss.channel[0].item || [];
+
+  const episodes: TheocologyEpisode[] = items.map((item: RssItem) => {
+    const guidRaw = item.guid?.[0];
+    const guid = (typeof guidRaw === "string" ? guidRaw : guidRaw?._) || "";
+    const title = item.title?.[0] || "";
+    const description = item["content:encoded"]?.[0] || item.description?.[0] || "";
+    const pubDate = item.pubDate?.[0] || "";
+    const duration = parseInt(item["itunes:duration"]?.[0] || "0");
+    const audioUrl = item.enclosure?.[0]?.$?.url || "";
+    const imageUrl = item["itunes:image"]?.[0]?.$?.href || THEOCOLOGY_LOGO;
+    const season = parseInt(item["itunes:season"]?.[0] || "0") || undefined;
+    const episode = parseInt(item["itunes:episode"]?.[0] || "0") || undefined;
+
+    return {
+      id: guid,
+      title,
+      slug: createSlug(title),
+      description,
+      pubDate,
+      duration,
+      audioUrl,
+      imageUrl,
+      season,
+      episode,
+    };
+  });
+
+  return episodes;
 }
 
 // Get a single episode by slug

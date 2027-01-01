@@ -86,7 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   // A partial sitemap must not replace a complete one
-  for (const result of [blogResult, sermonResult]) {
+  for (const result of [theocologyResult, blogResult, sermonResult]) {
     if (result.status === "rejected") rethrowIfOutage(result.reason);
   }
 
