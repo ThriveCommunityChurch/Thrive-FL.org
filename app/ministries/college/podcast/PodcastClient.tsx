@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { SiApplepodcasts, SiSpotify, type IconType } from "@icons-pack/react-simple-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlay, faPause, faClock, faCalendar } from "@fortawesome/free-solid-svg-icons";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
@@ -14,7 +14,7 @@ import type { TheocologyEpisode } from "../../../services/theocologyService";
 interface PodcastPlatform {
   name: string;
   url: string;
-  iconName?: string;
+  Icon: IconType;
   type: "simple-icon";
   color: string;
 }
@@ -26,37 +26,18 @@ const PODCAST_PLATFORMS: PodcastPlatform[] = [
   {
     name: "Spotify",
     url: "https://open.spotify.com/show/2YoutWBhOwEhk3N5m88a6b",
-    iconName: "SiSpotify",
+    Icon: SiSpotify,
     type: "simple-icon",
     color: "#1DB954",
   },
   {
     name: "Apple Podcasts",
     url: "https://podcasts.apple.com/us/podcast/theocology/id1572688057",
-    iconName: "SiApplepodcasts",
+    Icon: SiApplepodcasts,
     type: "simple-icon",
     color: "#A855F7",
   },
 ];
-
-// Component to render simple-icons only on client side
-function SimpleIcon({ iconName, size }: { iconName: string; size: number }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [IconComponent, setIconComponent] = useState<any>(null);
-
-  useEffect(() => {
-    import("@icons-pack/react-simple-icons").then((mod) => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      setIconComponent(() => (mod as any)[iconName]);
-    });
-  }, [iconName]);
-
-  if (!IconComponent) {
-    return <div style={{ width: size, height: size }} />;
-  }
-
-  return <IconComponent size={size} />;
-}
 
 // Helper to format duration from seconds to "XX min"
 function formatDuration(seconds: number): string {
@@ -242,7 +223,7 @@ export default function PodcastClient({ episodes }: PodcastClientProps) {
                 style={{ "--platform-color": platform.color } as React.CSSProperties}
               >
                 <div className="podcast-platform-icon">
-                  <SimpleIcon iconName={platform.iconName!} size={48} />
+                  <platform.Icon size={48} />
                 </div>
                 <span className="podcast-platform-name">{platform.name}</span>
               </a>
