@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -33,12 +33,13 @@ interface EventDetailClientProps {
   initialEvent?: Event | null;
 }
 
-export default function EventDetailClient({ eventId, initialEvent }: EventDetailClientProps) {
-  const searchParams = useSearchParams();
-  const occurrenceDateParam = searchParams.get("date");
+// Only this part waits for the URL, so the rest of the page stays in the cached HTML
+function OccurrenceDate({ children }: { children: (date: Date | null) => ReactNode }) {
+  const param = useSearchParams().get("date"); // YYYY-MM-DD
+  return children(param ? new Date(param + "T00:00:00") : null);
+}
 
-  // Parse the occurrence date from URL if provided (format: YYYY-MM-DD)
-  const occurrenceDate = occurrenceDateParam ? new Date(occurrenceDateParam + "T00:00:00") : null;
+export default function EventDetailClient({ eventId, initialEvent }: EventDetailClientProps) {
   const [event, setEvent] = useState<Event | null>(initialEvent || null);
   const [isLoading, setIsLoading] = useState(!initialEvent);
   const [error, setError] = useState<string | null>(null);
@@ -167,8 +168,7 @@ export default function EventDetailClient({ eventId, initialEvent }: EventDetail
   };
 
   // Format the specific occurrence date (when user clicked a specific date)
-  const getOccurrenceDateDisplay = () => {
-    if (!occurrenceDate) return "";
+  const getOccurrenceDateDisplay = (occurrenceDate: Date) => {
     const options: Intl.DateTimeFormatOptions = {
       weekday: "long",
       year: "numeric",
@@ -215,6 +215,31 @@ export default function EventDetailClient({ eventId, initialEvent }: EventDetail
 
   if (!event) return null;
 
+  const renderWhen = (occurrenceDate: Date | null) =>
+    event.IsRecurring ? (
+      occurrenceDate ? (
+        // User clicked on a specific occurrence - show that date only
+        <>
+          <p className="event-date-primary">{getOccurrenceDateDisplay(occurrenceDate)}</p>
+          <p className="event-time-primary">{getTimeOnlyDisplay()}</p>
+        </>
+      ) : (
+        // Direct URL access - show recurrence pattern only
+        <>
+          <p className="event-date-primary">{getRecurrenceScheduleDisplay()}</p>
+          {getRecurrenceEndDescription() && (
+            <p className="event-time-primary">{getRecurrenceEndDescription()}</p>
+          )}
+        </>
+      )
+    ) : (
+      // One-time event - show specific date/time
+      <>
+        <p className="event-date-primary">{getEventDateDisplay()}</p>
+        <p className="event-time-primary">{getEventTimeDisplay()}</p>
+      </>
+    );
+
   return (
     <>
       {/* Event Header */}
@@ -258,29 +283,9 @@ export default function EventDetailClient({ eventId, initialEvent }: EventDetail
             <h2>
               <FontAwesomeIcon icon={faCalendar} /> When
             </h2>
-            {event.IsRecurring ? (
-              occurrenceDate ? (
-                // User clicked on a specific occurrence - show that date only
-                <>
-                  <p className="event-date-primary">{getOccurrenceDateDisplay()}</p>
-                  <p className="event-time-primary">{getTimeOnlyDisplay()}</p>
-                </>
-              ) : (
-                // Direct URL access - show recurrence pattern only
-                <>
-                  <p className="event-date-primary">{getRecurrenceScheduleDisplay()}</p>
-                  {getRecurrenceEndDescription() && (
-                    <p className="event-time-primary">{getRecurrenceEndDescription()}</p>
-                  )}
-                </>
-              )
-            ) : (
-              // One-time event - show specific date/time
-              <>
-                <p className="event-date-primary">{getEventDateDisplay()}</p>
-                <p className="event-time-primary">{getEventTimeDisplay()}</p>
-              </>
-            )}
+            <Suspense fallback={renderWhen(null)}>
+              <OccurrenceDate>{renderWhen}</OccurrenceDate>
+            </Suspense>
           </div>
 
           {/* Description */}

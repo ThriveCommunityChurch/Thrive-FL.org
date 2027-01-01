@@ -10,6 +10,9 @@ const nextConfig = {
     JEV_SPAM_ACTION: process.env.JEV_SPAM_ACTION,
   },
 
+  // Oldest copy of a cached page a visitor can get, in seconds (the default is one year)
+  expireTime: 86400,
+
   // Image optimization settings
   experimental: {
     cssChunking: true,

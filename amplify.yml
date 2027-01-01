@@ -18,6 +18,8 @@ frontend:
         - pnpm install --frozen-lockfile
     build:
       commands:
+        # Restored from the previous build; drop it so a deploy never ships old API data
+        - rm -rf .next/cache/fetch-cache
         - export NEXT_PUBLIC_BUILD_VERSION="v$(date +%Y.%m.%d)-$(echo $AWS_JOB_ID | sed 's/^0*//')"
         - pnpm run build
   artifacts:

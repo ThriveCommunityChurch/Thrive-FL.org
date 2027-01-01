@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { rethrowIfOutage } from "../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleQuestion, faMapLocationDot } from "@fortawesome/free-solid-svg-icons";
 import CTAButtons from "../components/CTAButtons";
@@ -47,6 +48,7 @@ export default async function EventsPage() {
     initialEvents = response.Events || [];
   } catch (error) {
     console.error("Failed to fetch events on server:", error);
+    rethrowIfOutage(error);
   }
 
   return (

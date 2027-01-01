@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { getSeriesById, formatSermonDate } from "../../../../services/sermonService";
 import { VideoWatchPageJsonLd } from "../../../../components/JsonLd";
+import { rethrowIfOutage } from "../../../../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faBook, faLayerGroup, faMicrophone } from "@fortawesome/free-solid-svg-icons";
 import { faCalendar } from "@fortawesome/free-regular-svg-icons";
@@ -16,14 +17,24 @@ interface PageProps {
 // ISR: Revalidate every 5 minutes (300 seconds)
 export const revalidate = 300;
 
+// Renders each page on first visit, then serves it from the cache
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { seriesId, messageId } = await params;
 
-  const series = await getSeriesById(seriesId);
-  const message = series.Messages.find((m) => m.MessageId === messageId);
+  let series = null;
+  try {
+    series = await getSeriesById(seriesId);
+  } catch (err) {
+    rethrowIfOutage(err);
+  }
+  const message = series?.Messages.find((m) => m.MessageId === messageId);
 
   // If no message or no video, the page component will handle redirect/404
-  if (!message || !message.VideoUrl) {
+  if (!series || !message?.VideoUrl) {
     return {};
   }
 
@@ -76,7 +87,8 @@ export default async function VideoWatchPage({ params }: PageProps) {
     if (!message.VideoUrl) {
       redirect(`/sermons/${seriesId}/${messageId}`);
     }
-  } catch {
+  } catch (err) {
+    rethrowIfOutage(err);
     notFound();
   }
 

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { rethrowIfOutage } from "../../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
@@ -18,9 +19,13 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-// No caching - always fetch fresh on pageload
-// API will cache responses server-side
-export const revalidate = 0;
+// ISR: Revalidate every 5 minutes (300 seconds)
+export const revalidate = 300;
+
+// Renders each page on first visit, then serves it from the cache
+export function generateStaticParams() {
+  return [];
+}
 
 // Generate dynamic metadata based on blog post data
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -103,6 +108,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     }
   } catch (err) {
     console.error("Failed to load blog post:", err);
+    rethrowIfOutage(err);
     error = "Failed to load blog post. Please try again later.";
   }
 

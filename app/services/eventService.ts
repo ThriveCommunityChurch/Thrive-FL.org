@@ -57,7 +57,7 @@ async function handleResponse<T>(response: Response, endpoint: string): Promise<
 export async function getAllEvents(includeInactive = false): Promise<AllEventsResponse> {
   const endpoint = `/api/Events?includeInactive=${includeInactive}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store", // Always fetch fresh data
+    next: { revalidate: 300 },
   });
 
   const result = await handleResponse<AllEventsResponse | null>(response, endpoint);
@@ -80,7 +80,7 @@ export async function getAllEvents(includeInactive = false): Promise<AllEventsRe
 export async function getEventById(eventId: string): Promise<EventResponse> {
   const endpoint = `/api/Events/${eventId}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<EventResponse>(response, endpoint);
 }

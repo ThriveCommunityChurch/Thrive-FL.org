@@ -4,13 +4,12 @@ import path from "path";
 import { getSitemapData } from "./services/sermonService";
 import { fetchTheocologyEpisodes } from "./services/theocologyService";
 import { getPublishedBlogPosts } from "./services/blogService";
+import { rethrowIfOutage } from "./lib/apiOutage";
 import { getActiveStories } from "./stories/content/stories";
 
 const baseUrl = "https://thrive-fl.org";
 
-// Force dynamic rendering - sitemap regenerates on every request
-// API endpoint has 2-hour cache, so this is still performant
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 // Folders to exclude from sitemap
 const excludedFolders = ["api", "components", "contexts", "lib", "services", "types"];
@@ -85,6 +84,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublishedBlogPosts(),
     getSitemapData(),
   ]);
+
+  // A partial sitemap must not replace a complete one
+  for (const result of [theocologyResult, blogResult, sermonResult]) {
+    if (result.status === "rejected") rethrowIfOutage(result.reason);
+  }
 
   const theocologyEntries: MetadataRoute.Sitemap =
     theocologyResult.status === "fulfilled"
