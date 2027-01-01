@@ -1,6 +1,7 @@
 import SermonFilters from "../components/sermons/SermonFilters";
 import { getAllSermons } from "../services/sermonService";
 import { SermonSeriesSummary } from "../types/sermons";
+import { rethrowIfOutage } from "../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faExclamationTriangle } from "@fortawesome/free-solid-svg-icons";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons";
@@ -20,6 +21,7 @@ export default async function SermonsPage() {
     series = response.Summaries;
   } catch (err) {
     console.error("Failed to load sermons:", err);
+    rethrowIfOutage(err);
     error = "Failed to load sermons. Please try again later.";
   }
 

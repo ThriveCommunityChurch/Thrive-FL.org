@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { rethrowIfOutage } from "../../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { getEventById } from "../../services/eventService";
@@ -13,6 +14,11 @@ interface PageProps {
 // ISR: Revalidate every 5 minutes (300 seconds)
 // This caches individual event pages and refreshes data periodically
 export const revalidate = 300;
+
+// Renders each page on first visit, then serves it from the cache
+export function generateStaticParams() {
+  return [];
+}
 
 // Generate dynamic metadata based on event data
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -113,6 +119,7 @@ export default async function EventDetailPage({ params }: PageProps) {
     event = response?.Event ?? null;
   } catch (error) {
     console.error("Error fetching event:", error);
+    rethrowIfOutage(error);
   }
 
   return (

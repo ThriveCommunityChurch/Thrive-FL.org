@@ -10,6 +10,11 @@ interface PageProps {
 // ISR: refresh the RSS-backed episode hourly (matches the service cache)
 export const revalidate = 3600;
 
+// Renders each page on first visit, then serves it from the cache
+export function generateStaticParams() {
+  return [];
+}
+
 // Strip HTML tags/entities so the episode description is safe for meta text
 function toPlainText(html: string): string {
   return html

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import SeriesDetailClient from "./SeriesDetailClient";
 import { getSeriesById, formatSeriesDateRange } from "../../services/sermonService";
 import { SermonSeriesJsonLd } from "../../components/JsonLd";
+import { rethrowIfOutage } from "../../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
@@ -20,6 +21,11 @@ interface PageProps {
 
 // ISR: Revalidate every 5 minutes (300 seconds)
 export const revalidate = 300;
+
+// Renders each page on first visit, then serves it from the cache
+export function generateStaticParams() {
+  return [];
+}
 
 // Generate dynamic metadata based on series data
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -72,6 +78,7 @@ export default async function SeriesDetailPage({ params }: PageProps) {
     series = await getSeriesById(seriesId);
   } catch (err) {
     console.error("Failed to load series:", err);
+    rethrowIfOutage(err);
     error = "Failed to load series. Please try again later.";
   }
 

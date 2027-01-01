@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { rethrowIfOutage } from "../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faExclamationTriangle, faClock, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { faCalendar } from "@fortawesome/free-regular-svg-icons";
 import { getPublishedBlogPosts, formatBlogDate, getReadingTime } from "../services/blogService";
 import { BlogPost, BlogPostType, getCategoryLabel } from "../types/blog";
 
-// No caching - always fetch fresh on pageload
-// API will cache responses server-side
-export const revalidate = 0;
+// ISR: Revalidate every 5 minutes (300 seconds)
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Blog | Thrive Community Church",
@@ -33,6 +33,7 @@ export default async function BlogPage() {
     posts = await getPublishedBlogPosts();
   } catch (err) {
     console.error("Failed to load blog posts:", err);
+    rethrowIfOutage(err);
     error = "Failed to load blog posts. Please try again later.";
   }
 

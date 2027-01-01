@@ -11,6 +11,7 @@ import {
   formatDuration,
 } from "../../../services/sermonService";
 import { SermonMessageJsonLd } from "../../../components/JsonLd";
+import { rethrowIfOutage } from "../../../lib/apiOutage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
@@ -26,6 +27,11 @@ interface PageProps {
 
 // ISR: Revalidate every 5 minutes (300 seconds)
 export const revalidate = 300;
+
+// Renders each page on first visit, then serves it from the cache
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { seriesId, messageId } = await params;
@@ -95,6 +101,7 @@ export default async function MessageDetailPage({ params }: PageProps) {
     transcript = await getMessageTranscript(messageId);
   } catch (err) {
     console.error("Failed to load message:", err);
+    rethrowIfOutage(err);
     error = "Failed to load message. Please try again later.";
   }
 

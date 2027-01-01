@@ -48,14 +48,11 @@ async function handleResponse<T>(response: Response, endpoint: string): Promise<
 /**
  * Get all sermon series summaries
  * @param highResImg - Request high-resolution artwork (default: true)
- *
- * Note: Using cache: 'no-store' to always fetch fresh data.
- * This avoids stale data issues with Amplify's persistent build cache.
  */
 export async function getAllSermons(highResImg = true): Promise<AllSermonsSummaryResponse> {
   const endpoint = `/api/Sermons?highResImg=${highResImg}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<AllSermonsSummaryResponse>(response, endpoint);
 }
@@ -63,14 +60,11 @@ export async function getAllSermons(highResImg = true): Promise<AllSermonsSummar
 /**
  * Get a single sermon series with all messages
  * @param seriesId - The series ID
- *
- * Note: Using cache: 'no-store' to always fetch fresh data.
- * This avoids stale data issues with Amplify's persistent build cache.
  */
 export async function getSeriesById(seriesId: string): Promise<SermonSeries> {
   const endpoint = `/api/Sermons/series/${seriesId}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<SermonSeries>(response, endpoint);
 }
@@ -185,7 +179,7 @@ export async function getMessageTranscript(messageId: string): Promise<Transcrip
   const endpoint = `/api/Sermons/series/message/${messageId}/transcript`;
   try {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
     if (response.status === 404) {
       return null;
@@ -205,7 +199,7 @@ export async function getSermonNotes(messageId: string): Promise<SermonNotesResp
   const endpoint = `/api/Sermons/series/message/${messageId}/notes`;
   try {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
     if (response.status === 404) {
       return null;
@@ -219,12 +213,11 @@ export async function getSermonNotes(messageId: string): Promise<SermonNotesResp
 /**
  * Get sitemap data (all series and message IDs) for sitemap generation
  * This returns minimal data needed for sitemap URLs in a single API call
- * No fetch cache - API has 2-hour cache so this is still performant
  */
 export async function getSitemapData(): Promise<SitemapDataResponse> {
   const endpoint = "/api/Sermons/sitemap";
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store", // Always fetch fresh data from API
+    next: { revalidate: 300 },
   });
   return handleResponse<SitemapDataResponse>(response, endpoint);
 }

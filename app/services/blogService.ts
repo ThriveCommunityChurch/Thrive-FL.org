@@ -46,7 +46,7 @@ export async function getPagedBlogPosts(
 ): Promise<BlogPostPagedResponse> {
   const endpoint = `/api/Blog?pageNumber=${pageNumber}&pageSize=${pageSize}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<BlogPostPagedResponse>(response, endpoint);
 }
@@ -59,7 +59,7 @@ export async function getPagedBlogPosts(
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
   const endpoint = "/api/Blog/published?pageNumber=1&pageSize=1000000";
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   const paged = await handleResponse<BlogPostPagedResponse>(response, endpoint);
   return paged.Items;
@@ -72,7 +72,7 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
 export async function getBlogPostById(blogPostId: string): Promise<BlogPost> {
   const endpoint = `/api/Blog/${blogPostId}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<BlogPost>(response, endpoint);
 }
@@ -84,7 +84,7 @@ export async function getBlogPostById(blogPostId: string): Promise<BlogPost> {
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost> {
   const endpoint = `/api/Blog/slug/${slug}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<BlogPost>(response, endpoint);
 }
@@ -96,7 +96,7 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost> {
 export async function searchBlogPosts(term: string): Promise<BlogPost[]> {
   const endpoint = `/api/Blog/search?term=${encodeURIComponent(term)}`;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   return handleResponse<BlogPost[]>(response, endpoint);
 }
